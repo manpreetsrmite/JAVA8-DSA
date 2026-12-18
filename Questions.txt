@@ -1,16 +1,67 @@
-HashMap internals -> hash map converts the key to hash code and then uses (n-1)&hash 
-n is the current capacity of the internal array (defaulting to 16)
+HASHMAP INTERNALS -> HASH MAP CONVERTS THE KEY TO HASH CODE AND THEN USES (N-1)&HASH 
+N IS THE CURRENT CAPACITY OF THE INTERNAL ARRAY (DEFAULTING TO 16)
 
-null value key is stored in the 0th bucket bcz (n-1)&0
+NULL VALUE KEY IS STORED IN THE 0TH BUCKET BCZ (N-1)&0
 
-2. When a single bucket exceeds TREEIFY_THRESHOLD (which is 8), Java checks if it should convert 
-that bucket's LinkedList into a Red-Black Tree (TreeNode) to keep lookup times at \(O(\log n)\) instead of O(n).
+2. WHEN A SINGLE BUCKET EXCEEDS TREEIFY_THRESHOLD (WHICH IS 8), JAVA CHECKS IF IT SHOULD CONVERT 
+THAT BUCKET'S LINKEDLIST INTO A RED-BLACK TREE (TREENODE) TO KEEP LOOKUP TIMES AT \(O(\LOG N)\) INSTEAD OF O(N).
 
 
-Resiziing 
-• Default Example: With a default capacity of 16 and a load factor of 0.75, the threshold is 16 × 0.75 = 12.
-• When it resizes: As soon as you insert the 13th key-value pair (exceeding the threshold of 12), the HashMap doubles its bucket array size from 16 to 32.
+RESIZIING 
+• DEFAULT EXAMPLE: WITH A DEFAULT CAPACITY OF 16 AND A LOAD FACTOR OF 0.75, THE THRESHOLD IS 16 × 0.75 = 12.
+• WHEN IT RESIZES: AS SOON AS YOU INSERT THE 13TH KEY-VALUE PAIR (EXCEEDING THE THRESHOLD OF 12), THE HASHMAP DOUBLES ITS BUCKET ARRAY SIZE FROM 16 TO 32.
 
-Yes, it will still resize. A Java HashMap tracks the total number of entries (size) across the entire map, not how many buckets are actually occupied.
-Even if all your keys produce hash collisions and land in a single bucket, the map still checks the global threshold (capacity * loadFactor) 
-every time you insert a new key-value pair.
+YES, IT WILL STILL RESIZE. A JAVA HASHMAP TRACKS THE TOTAL NUMBER OF ENTRIES (SIZE) ACROSS THE ENTIRE MAP, NOT HOW MANY BUCKETS ARE ACTUALLY OCCUPIED.
+EVEN IF ALL YOUR KEYS PRODUCE HASH COLLISIONS AND LAND IN A SINGLE BUCKET, THE MAP STILL CHECKS THE GLOBAL THRESHOLD (CAPACITY * LOADFACTOR) 
+EVERY TIME YOU INSERT A NEW KEY-VALUE PAIR.
+
+----------------------------------------------------------------------------------------------------------
+
+JAVA IS STRICTLY PASS-BY-VALUE. IT NEVER PASSES BY REFERENCE—NOT EVEN FOR OBJECTS.
+
+1. PASSING PRIMITIVES (INT, DOUBLE, BOOLEAN)
+
+JAVA COPIES THE ACTUAL RAW VALUE INTO THE METHOD PARAMETER.
+• RESULT: CHANGING THE PARAMETER INSIDE THE METHOD HAS ZERO EFFECT ON THE CALLER'S VARIABLE.
+
+2. PASSING OBJECTS (LIST, STRINGBUILDER, CUSTOM CLASSES)
+
+JAVA COPIES THE REFERENCE (POINTER) TO THE OBJECT. NOW, BOTH THE CALLER'S 
+VARIABLE AND THE METHOD'S PARAMETER HOLD IDENTICAL COPIES OF THE ADDRESS POINTING TO THE SAME OBJECT IN MEMORY.
+
+class Employee {
+    int salary = 50000;
+}
+
+public class Test {
+
+    public static void change(Employee e) {
+        e = new Employee();
+        e.salary = 100000;
+    }
+
+    public static void main(String[] args) {
+        Employee emp = new Employee();
+
+        change(emp);
+
+        System.out.println(emp.salary);
+    }
+}
+-------------------------------------------------------------------------------------------------
+Collectors.toMap()
+1. Two parameters: toMap(keyMapper, valueMapper)
+- First decides the Map key.
+- Second decides the Map value.
+- Duplicate keys throw IllegalStateException.
+2. Three parameters: toMap(keyMapper, valueMapper, mergeFunction)
+- First decides the key.
+- Second decides the value.
+- Third handles duplicate keys (keep old, keep new, or combine values).
+3. Four parameters: toMap(keyMapper, valueMapper, mergeFunction, mapSupplier)
+- First decides the key.
+- Second decides the value.
+- Third handles duplicate keys.
+- Fourth decides the Map implementation (HashMap, TreeMap, LinkedHashMap, etc.).
+
+-----------------------------------------------------------------------------------------------
