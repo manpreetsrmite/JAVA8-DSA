@@ -64,4 +64,14 @@ Collectors.toMap()
 - Third handles duplicate keys.
 - Fourth decides the Map implementation (HashMap, TreeMap, LinkedHashMap, etc.).
 
+
+
+Collectors.mapping() transforms stream elements and passes them to another Collector.
+
+Collectors.mapping is like .map
 -----------------------------------------------------------------------------------------------
+
+Imp
+ name.chars().mapToObj(a->(char)a).filter(a->"abcde".indexOf(a)>=1).collect(Collectors.counting()).intValue();
+ 
+ ---------------------------------------------------------------------------------------------------
