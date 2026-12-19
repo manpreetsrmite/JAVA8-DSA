@@ -1,1 +1,35 @@
 https://github.com/ZahidFKhan/Streams-API-Practices
+
+| Backend concept                       | Frontend concept                        | How to think about it                                                   |
+| ------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------- |
+| **Class / Module**                    | **Component**                           | A component is a reusable unit of UI + behavior                         |
+| **Controller**                        | **Page / Component + Route**            | Receives a user/navigation action and decides what UI/data flow happens |
+| **URL mapping**                       | **Frontend Routing**                    | `/orders/123` → `OrderPage`                                             |
+| **Service layer**                     | **Service / Custom Hook**               | Keeps business/data-fetching logic away from UI                         |
+| **Repository / DAO**                  | **API / Data-access layer**             | Responsible for communicating with the backend                          |
+| **DTO**                               | **TypeScript interface / type / model** | Defines the shape of data moving around                                 |
+| **Request object**                    | **Form state / request model**          | Data collected before sending an API request                            |
+| **Bean validation**                   | **Form / input validation**             | Required fields, email format, length, etc.                             |
+| **Application state**                 | **State management**                    | Stores information that the UI needs to remember                        |
+| **Local variable**                    | **Component/local state**               | Data needed only by one component                                       |
+| **Shared state**                      | **Global/shared state**                 | Data needed by multiple components                                      |
+| **Database state**                    | **Server state**                        | Data that actually belongs to the backend/database                      |
+| **Cache**                             | **Client-side/server-state cache**      | Avoids repeatedly fetching the same data                                |
+| **Dependency Injection**              | **Context / Provider / DI**             | Makes shared dependencies available to components                       |
+| **Interceptor / Filter**              | **HTTP interceptor / middleware**       | Common logic around API requests/responses                              |
+| **Authentication**                    | **Auth state / login flow**             | Keeps track of whether the user is logged in                            |
+| **Authorization**                     | **Route guards / permission-based UI**  | Controls which pages/actions the user can access                        |
+| **Exception handling**                | **Error handling / Error Boundary**     | Handles failures and prevents bad UI behavior                           |
+| **Logging**                           | **Browser/application logging**         | Records errors and useful diagnostic information                        |
+| **Multithreading / async processing** | **Promises / async-await / event loop** | Handles operations that don't finish immediately                        |
+| **Event-driven architecture**         | **Event-driven UI**                     | Click → event → handler → state change → UI update                      |
+| **Observer pattern**                  | **Reactive state / subscriptions**      | UI reacts automatically when data changes                               |
+| **Factory pattern**                   | **Component/object factory**            | Creates different components/objects based on conditions                |
+| **Strategy pattern**                  | **Pluggable UI/behavior logic**         | Swap behavior without changing the main component                       |
+| **MVC**                               | **Component/page architecture**         | Separates UI, state/logic, and data concerns                            |
+| **Request → processing → response**   | **Event → state change → re-render**    | The fundamental difference in the mental model                          |
+| **Unit testing**                      | **Component/unit testing**              | Test individual frontend units                                          |
+| **Integration testing**               | **Component/API integration testing**   | Test multiple pieces working together                                   |
+| **End-to-end testing**                | **E2E browser testing**                 | Test the complete user journey                                          |
+
+
